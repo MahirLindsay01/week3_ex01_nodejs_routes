@@ -1,0 +1,14 @@
+const express=require("express");
+const app=express();app.use(express.json());
+app.get("/products",(q,s)=>s.json({message:"This is the GET products route"}));
+app.post("/products",(q,s)=>s.json({message:"This is the POST products route, a new product was added"}));
+app.put("/products",(q,s)=>s.json({message:"This is the PUT products route, a product was fully updated"}));
+app.patch("/products",(q,s)=>s.json({message:"This is the PATCH products route, a product was partially updated"}));
+app.delete("/products",(q,s)=>s.json({message:"This is the DELETE products route, a product was removed"}));
+app.get("/employees",(q,s)=>s.json({message:"This is the GET employees route"}));
+app.post("/employees",(q,s)=>s.json({message:"This is the POST employees route, a new employee was added"}));
+app.put("/employees",(q,s)=>s.json({message:"This is the PUT employees route, an employee was fully updated"}));
+app.patch("/employees",(q,s)=>s.json({message:"This is the PATCH employees route, an employee was partially updated"}));
+app.delete("/employees",(q,s)=>s.json({message:"This is the DELETE employees route, an employee was removed"}));
+app.get("/health",(q,s)=>s.json({status:"Server is running",timestamp:new Date()}));
+app.listen(3000,()=>console.log("Server running on http://localhost:3000"));
